@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embrun Arena schedule</title>
+<meta name="claude:search" content="Day-by-day list of hockey practices and games at Embrun Arena (Palais des Sports) for EMHA, RDGHA and the Ice Dogs. Shows today and the next day with sessions first, with buttons to filter by group. An arena ice time calendar.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10161d);--ink:light-dark(#14202e,#edf2f7);--mute:light-dark(#526173,#a9b6c4);--line:light-dark(#d5dee8,#2c3947);--ice:light-dark(#e3f0fa,#18293a);--e:light-dark(#0b57a4,#3b8be0);--r:light-dark(#c4122f,#e2475f);--d:light-dark(#22272e,#8d99a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:var(--ice);border-bottom:6px solid #c4122f;padding:28px 16px 22px}
+header>*,main{max-width:860px;margin-inline:auto}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin-block:0 8px}header p{margin-block:0}
+main{padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+h2{font-size:1.15rem;margin:24px 0 4px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:170px 92px 1fr auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+.EMHA{--c:var(--e)}.RDGHA{--c:var(--r)}.Ice{--c:var(--d)}
+.g{background:var(--c);color:light-dark(#fff,#0c1218);border-radius:6px;text-align:center;font-weight:600;font-size:14px;padding:2px 6px}
+.k,.n,small{color:var(--mute)}.k.Game{color:#14202e;background:#ffc21a;border-radius:6px;padding:2px 10px;font-weight:700}
+.n{margin:0;padding:6px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){li{grid-template-columns:86px 1fr auto}.t{grid-column:1/-1;font-weight:600}}
+</style></head><body>
+<header><h1>Embrun Arena schedule</h1><p>Palais des Sports, 6 Blais Street, Embrun. Last updated {{ASOF}}.</p></header>
+<main><nav aria-label="Show group"></nav><div id="list"></div>
+<p><small>Times can change between updates. "Nothing scheduled" means these three groups have nothing posted, not that the ice is open.</small></p></main>
+<script>{
+const data=/*DATA*/[];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Toronto'});
+const nav=document.querySelector('nav'),list=document.getElementById('list');let pick='All';
+const utc=d=>new Date(d+'T12:00:00Z'),fmt=d=>utc(d).toLocaleDateString('en-CA',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric'});
+const draw=()=>{
+ nav.innerHTML=['All','EMHA','RDGHA','Ice Dogs'].map(g=>`<button aria-pressed="${g===pick}">${g}</button>`).join('');
+ const by={};for(const e of data)if(e[0]>=today&&(pick==='All'||e[2]===pick))(by[e[0]]??=[]).push(e);
+ const last=Object.keys(by).sort().pop()||today,next=Object.keys(by).sort().find(d=>d>today);let out='';
+ for(let d=today;d<=last;){const day=by[d];
+  out+=`<h2>${d===today?'Today: ':d===next?'Next up: ':''}${fmt(d)}</h2>`+(day?`<ul>${day.map(e=>`<li class="${e[2].split(' ')[0]}"><span class="t">${esc(e[1])}</span><span class="g">${e[2]}</span><span>${esc(e[3])}</span><span class="k ${e[4].split(' ')[0]}">${esc(e[4])}</span></li>`).join('')}</ul>`:'<p class="n">Nothing scheduled</p>');
+  const n=utc(d);n.setUTCDate(n.getUTCDate()+1);d=n.toISOString().slice(0,10)}
+ list.innerHTML=out};
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.textContent;draw();[...nav.children].find(x=>x.textContent===pick).focus()}});
+draw()}</script></body></html>
