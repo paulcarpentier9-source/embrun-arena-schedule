@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild the Embrun Arena schedule from the EMHA, RDGHA and Ice Dogs sites.
 
-Writes README.md, index.html, schedule.csv and img/week-*.svg.
+Writes README.md, index.html and img/week-*.svg.
 If any source fails, it stops before writing anything.
 """
 import csv, glob, html, io, json, os, re, urllib.parse, urllib.request
@@ -12,12 +12,8 @@ from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TODAY = datetime.now(ZoneInfo('America/Toronto')).date()
-EMHA = 'https://www.emha-ahme.com/embrunminorhockeyassociation/266967'
-RDGHA = 'https://www.russellcoyotes.ca/division/0/20853/masterschedule'
-DOGS = 'https://leagues.teamlinkt.com/casselmanembrunicedogs/266663'
 DIVISIONS = ['20851', '20852', '20853', '20854', '20855', '24438']
 COLOUR = {'EMHA': '#0b57a4', 'RDGHA': '#c4122f', 'Ice Dogs': '#22272e'}
-DOT = {'EMHA': '🔵', 'RDGHA': '🔴', 'Ice Dogs': '⚫'}
 WEEKS_SHOWN = 3
 
 
@@ -104,12 +100,6 @@ def day_of(s):
 
 def nice(t):
     return datetime.strptime(t, '%H:%M').strftime('%I:%M %p').lstrip('0') if t else ''
-
-
-def span(e):
-    if not e[1]:
-        return 'Time to be set'
-    return nice(e[1]) + (' – ' + nice(e[2]) if e[2] else '')
 
 
 def sunday(d):
@@ -199,59 +189,16 @@ def week_svg(start, events):
     return '\n'.join(o + ['</svg>', ''])
 
 
-def table(events, last):
-    out = ['| Day | Time | Group | Team | Session |', '|---|---|---|---|---|']
-    by = {d: list(g) for d, g in groupby(events, key=lambda e: e[0])}
-    d, stop = last
-    while d <= stop:
-        label = f'**{d:%a %b} {d.day}**'
-        rows = by.get(d.isoformat())
-        if not rows:
-            out.append(f'| {label} | | | *Nothing scheduled* | |')
-        for n, e in enumerate(rows or []):
-            k = '🏒 **Game**' if e[5] == 'Game' else e[5]
-            t = e[4].replace('|', '/').replace('<', '&lt;')
-            out.append(f'| {label if n == 0 else ""} | {span(e)} | {DOT[e[3]]} {e[3]} | {t} | {k} |')
-        d += timedelta(1)
-    return out
-
-
-def readme(events, weeks):
-    asof = f'{TODAY:%A, %B} {TODAY.day}, {TODAY.year}'
-    o = ['<div align="center">', '', '# 🏒 Embrun Arena schedule', '',
-         'Palais des Sports, 6 Blais Street, Embrun', '',
-         '🔵 **EMHA** &nbsp;&nbsp; 🔴 **RDGHA** &nbsp;&nbsp; ⚫ **Ice Dogs**', '',
-         f'Last updated {asof}', '', '</div>', '']
-    nxt = next((e[0] for e in events if e[0] >= TODAY.isoformat()), None)
-    if nxt:
-        d = day_of(nxt)
-        o += [f'**Next day with sessions, as of this update:** {d:%A, %B} {d.day}', '']
-    games = [e for e in events if e[5] == 'Game']
-    o += ['## Upcoming games', '']
-    o += [f'- 🏒 **{day_of(e[0]):%a %b} {day_of(e[0]).day}**, {span(e)}: {e[4]} ({e[3]})' for e in games] or ['No games posted yet.']
-    o += ['', '## Coming weeks', '']
+def readme(weeks):
+    o = ['# Embrun Arena schedule', '',
+         f'Palais des Sports, 6 Blais Street, Embrun. Last updated {TODAY:%B} {TODAY.day}, {TODAY.year}.', '']
     for n, (s, _) in enumerate(weeks[:WEEKS_SHOWN], 1):
-        o += [f'![Calendar for {week_name(s)}; the same sessions are listed below](img/week-{n}.svg)', '']
-    o += ['## Full list', '', 'Tap a week to open it.', '']
-    if events:
-        s, stop, by = sunday(TODAY), day_of(events[-1][0]), dict(weeks)
-        first = True
-        while s <= stop:
-            ev = by.get(s, [])
-            o += [f'<details{" open" if ev and first else ""}>',
-                  f'<summary><b>{week_name(s)}</b> ({len(ev)} session{"" if len(ev) == 1 else "s"})</summary>', '']
-            first = first and not ev
-            o += table(ev, (max(s, TODAY), min(s + timedelta(6), stop))) + ['', '</details>', '']
-            s += timedelta(7)
-    o += ['---', '', 'Refreshed weekly, so times can change between updates. "Nothing scheduled" means these three '
-          'groups have nothing posted, not that the ice is open.', '',
-          f'Sources: [EMHA]({EMHA}) · [RDGHA]({RDGHA}) · [Ice Dogs]({DOGS}). '
-          'Also available as a [spreadsheet file](schedule.csv).', '']
+        o += [f'![Calendar for {week_name(s)}](img/week-{n}.svg)', '']
     return '\n'.join(o)
 
 
 def page(events):
-    data = json.dumps([[*e[:1], span(e), *e[3:]] for e in events], ensure_ascii=False).replace('<', '\\u003c')
+    data = json.dumps(events, ensure_ascii=False).replace('<', '\\u003c')
     t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     return t.replace('/*DATA*/[]', data).replace('{{ASOF}}', f'{TODAY:%B} {TODAY.day}, {TODAY.year}')
 
@@ -260,12 +207,8 @@ def main():
     events = load()
     weeks = [(s, list(g)) for s, g in groupby(events, key=lambda e: sunday(day_of(e[0])))]
     svgs = [week_svg(s, ev) for s, ev in weeks[:WEEKS_SHOWN]]
-    files = {'README.md': readme(events, weeks), 'index.html': page(events)}
+    files = {'README.md': readme(weeks), 'index.html': page(events)}
     files.update({f'img/week-{n}.svg': s for n, s in enumerate(svgs, 1)})
-    buf = io.StringIO()
-    csv.writer(buf, lineterminator='\n').writerows(
-        [('Date', 'Start', 'End', 'Group', 'Team', 'Session'), *events])
-    files['schedule.csv'] = buf.getvalue()
     os.makedirs(os.path.join(HERE, 'img'), exist_ok=True)
     for old in glob.glob(os.path.join(HERE, 'img', 'week-*.svg')):
         os.remove(old)

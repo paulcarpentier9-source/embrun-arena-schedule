@@ -1,45 +1,79 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Embrun Arena schedule</title>
-<meta name="claude:search" content="Day-by-day list of hockey practices and games at Embrun Arena (Palais des Sports) for EMHA, RDGHA and the Ice Dogs. Shows today and the next day with sessions first, with buttons to filter by group. An arena ice time calendar.">
+<meta name="claude:search" content="Week calendar of hockey practices and games at Embrun Arena (Palais des Sports) for EMHA, RDGHA and the Ice Dogs, colour-coded by group. Arrows move between weeks; phones show one day at a time. An arena ice time calendar.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10161d);--ink:light-dark(#14202e,#edf2f7);--mute:light-dark(#526173,#a9b6c4);--line:light-dark(#d5dee8,#2c3947);--ice:light-dark(#e3f0fa,#18293a);--e:light-dark(#0b57a4,#3b8be0);--r:light-dark(#c4122f,#e2475f);--d:light-dark(#22272e,#8d99a8)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10161d);--ink:light-dark(#14202e,#edf2f7);--mute:light-dark(#526173,#a9b6c4);--line:light-dark(#dbe3ec,#2a3744);--ice:light-dark(#e3f0fa,#18293a);--end:light-dark(#f3f8fc,#141d27);--e:#0b57a4;--r:#c4122f;--d:light-dark(#22272e,#56626f);--h:54px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-header{background:var(--ice);border-bottom:6px solid #c4122f;padding:28px 16px 22px}
-header>*,main{max-width:860px;margin-inline:auto}
-h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin-block:0 8px}header p{margin-block:0}
-main{padding:16px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-button{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible{outline:3px solid var(--e);outline-offset:2px}
-h2{font-size:1.15rem;margin:24px 0 4px}
-ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:170px 92px 1fr auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+header{background:var(--ice);border-bottom:6px solid var(--r);padding:26px 20px 20px}
+header>div,main{max-width:1240px;margin-inline:auto}main{max-width:1280px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px}p{margin:0}
+main{padding:18px 20px 32px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+h2{font-size:clamp(20px,3vw,26px);margin:0;flex:1 1 260px}
+.key{display:flex;gap:16px;flex-wrap:wrap}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-right:7px;vertical-align:-1px}
 .EMHA{--c:var(--e)}.RDGHA{--c:var(--r)}.Ice{--c:var(--d)}
-.g{background:var(--c);color:light-dark(#fff,#0c1218);border-radius:6px;text-align:center;font-weight:600;font-size:14px;padding:2px 6px}
-.k,.n,small{color:var(--mute)}.k.Game{color:#14202e;background:#ffc21a;border-radius:6px;padding:2px 10px;font-weight:700}
-.n{margin:0;padding:6px 0;border-top:1px solid var(--line)}
-@media(max-width:600px){li{grid-template-columns:86px 1fr auto}.t{grid-column:1/-1;font-weight:600}}
+button{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;min-width:48px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.nav{display:flex;gap:8px}
+.days,.grid{display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr))}
+.days button{border:0;border-radius:0;font-weight:600;padding:8px 2px;cursor:default;pointer-events:none}
+.days .now{color:var(--r)}
+.grid{border:1px solid var(--line);border-left:0}
+.hours{position:relative;border-right:1px solid var(--line)}
+.hours span{position:absolute;right:8px;font-size:13px;color:var(--mute);white-space:nowrap}
+.day{position:relative;border-right:1px solid var(--line);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px var(--h))}
+.day.end{background-color:var(--end)}
+.day p{position:absolute;top:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.ev{position:absolute;overflow:hidden;background:var(--c);color:#fff;border-radius:7px;padding:4px 7px;font-size:13px;line-height:1.22;border:1px solid var(--bg)}
+.ev b{display:block}.Game{outline:3px solid #ffc21a;outline-offset:-3px}.Cancelled{background:#66727f;text-decoration:line-through}
+footer{color:var(--mute);font-size:14px;margin-top:14px}
+@media(max-width:760px){
+ main{padding-inline:12px}
+ .days{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:10px}.days i{display:none}
+ .days button{pointer-events:auto;cursor:pointer;border-radius:10px;font-size:14px;line-height:1.2;min-height:52px;min-width:0;background:var(--end)}
+ .days button.has{box-shadow:inset 0 -4px var(--e)}
+ .days button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ .grid{grid-template-columns:58px minmax(0,1fr)}.day:not(.on){display:none}.ev{font-size:15px}}
 </style></head><body>
-<header><h1>Embrun Arena schedule</h1><p>Palais des Sports, 6 Blais Street, Embrun. Last updated {{ASOF}}.</p></header>
-<main><nav aria-label="Show group"></nav><div id="list"></div>
-<p><small>Times can change between updates. "Nothing scheduled" means these three groups have nothing posted, not that the ice is open.</small></p></main>
+<header><div><h1>Embrun Arena schedule</h1><p>Palais des Sports, 6 Blais Street, Embrun</p></div></header>
+<main><div class="bar"><h2 id="week" aria-live="polite"></h2>
+<div class="key"><span class="EMHA">EMHA</span><span class="RDGHA">RDGHA</span><span class="Ice">Ice Dogs</span></div>
+<div class="nav"><button id="prev" aria-label="Previous week">←</button><button id="next" aria-label="Next week">→</button></div></div>
+<div class="days" id="days"></div><div class="grid" id="grid"></div>
+<footer>Last updated {{ASOF}}. Times can change. Gold outline means a game.</footer></main>
 <script>{
 const data=/*DATA*/[];
-const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Toronto'});
-const nav=document.querySelector('nav'),list=document.getElementById('list');let pick='All';
-const utc=d=>new Date(d+'T12:00:00Z'),fmt=d=>utc(d).toLocaleDateString('en-CA',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric'});
+const utc=d=>new Date(d+'T12:00:00Z'),add=(d,n)=>{const x=utc(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const sun=d=>add(d,-utc(d).getUTCDay()),f=(d,o)=>utc(d).toLocaleDateString('en-CA',{timeZone:'UTC',...o});
+const min=t=>+t.slice(0,2)*60+ +t.slice(3),end=e=>e[2]>e[1]?min(e[2]):min(e[1])+60;
+const nice=t=>{const h=+t.slice(0,2);return(h%12||12)+(t.slice(3)==='00'?'':t.slice(2))+(h<12?' AM':' PM')};
+const all=data.filter(e=>e[1]),H0=Math.min(7,...all.map(e=>Math.floor(min(e[1])/60))),H1=Math.max(21,...all.map(e=>Math.ceil(end(e)/60)));
+const first=sun(today),last=data.length?sun(data[data.length-1][0]):first;
+let week=sun((data.find(e=>e[0]>=today)||[today])[0]),day='';
+const pickDay=()=>{day=(data.find(e=>e[0]>=today&&sun(e[0])===week)||[week])[0]};
 const draw=()=>{
- nav.innerHTML=['All','EMHA','RDGHA','Ice Dogs'].map(g=>`<button aria-pressed="${g===pick}">${g}</button>`).join('');
- const by={};for(const e of data)if(e[0]>=today&&(pick==='All'||e[2]===pick))(by[e[0]]??=[]).push(e);
- const last=Object.keys(by).sort().pop()||today,next=Object.keys(by).sort().find(d=>d>today);let out='';
- for(let d=today;d<=last;){const day=by[d];
-  out+=`<h2>${d===today?'Today: ':d===next?'Next up: ':''}${fmt(d)}</h2>`+(day?`<ul>${day.map(e=>`<li class="${e[2].split(' ')[0]}"><span class="t">${esc(e[1])}</span><span class="g">${e[2]}</span><span>${esc(e[3])}</span><span class="k ${e[4].split(' ')[0]}">${esc(e[4])}</span></li>`).join('')}</ul>`:'<p class="n">Nothing scheduled</p>');
-  const n=utc(d);n.setUTCDate(n.getUTCDate()+1);d=n.toISOString().slice(0,10)}
- list.innerHTML=out};
-nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.textContent;draw();[...nav.children].find(x=>x.textContent===pick).focus()}});
-draw()}</script></body></html>
+ const ds=[0,1,2,3,4,5,6].map(n=>add(week,n));
+ $('week').textContent=f(ds[0],{month:'long',day:'numeric'})+' – '+f(ds[6],{month:'long',day:'numeric',year:'numeric'});
+ $('prev').disabled=week<=first;$('next').disabled=week>=last;
+ $('days').innerHTML='<i></i>'+ds.map(d=>`<button data-d="${d}" aria-pressed="${d===day}" class="${d===today?'now ':''}${all.some(e=>e[0]===d)?'has':''}">${f(d,{weekday:'short'})}<br>${f(d,{month:'short',day:'numeric'})}</button>`).join('');
+ let out='<div class="hours" style="height:calc(var(--h)*'+(H1-H0)+')">';
+ for(let h=H0;h<H1;h++)out+=`<span style="top:calc(var(--h)*${h-H0} + 2px)">${h%12||12} ${h<12?'AM':'PM'}</span>`;
+ out+='</div>';
+ ds.forEach((d,i)=>{
+  const evs=all.filter(e=>e[0]===d),groups=[];
+  for(const e of evs){const g=groups[groups.length-1];if(g&&min(e[1])<Math.max(...g.map(end)))g.push(e);else groups.push([e])}
+  out+=`<div class="day${i%6?'':' end'}${d===day?' on':''}">`+(evs.length?'':'<p>Nothing scheduled</p>');
+  for(const g of groups){const lanes=[],at=g.map(e=>{let k=lanes.findIndex(z=>z<=min(e[1]));if(k<0)k=lanes.length;lanes[k]=end(e);return k}),w=100/lanes.length;
+   g.forEach((e,n)=>{const label=(e[5]==='Game'?'GAME: ':'')+e[4],time=nice(e[1])+(e[2]?' – '+nice(e[2]):'');
+    out+=`<div class="ev ${e[3].split(' ')[0]} ${e[5].split(' ')[0]}" title="${esc(e[3]+', '+label+', '+time+', '+e[5])}" style="top:calc(var(--h)*${(min(e[1])/60-H0).toFixed(3)});height:calc(var(--h)*${((end(e)-min(e[1]))/60).toFixed(3)});left:${at[n]*w}%;width:${w}%"><b>${esc(label)}</b>${lanes.length>1?nice(e[1]):time}</div>`})}
+  out+='</div>'});
+ $('grid').innerHTML=out};
+const go=n=>{week=add(week,7*n);pickDay();draw()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){day=b.dataset.d;draw();$('days').querySelector('[aria-pressed=true]').focus()}};
+pickDay();draw()}</script></body></html>
