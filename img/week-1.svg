@@ -1,62 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1196 932" width="1196" height="932" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1196 1240" width="1196" height="1240" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img">
 <title>Embrun Arena, December 27 – January 2, 2027</title>
-<rect width="1196" height="932" rx="12" fill="#fff" stroke="#cfd8e3"/>
+<rect width="1196" height="1240" rx="12" fill="#fff" stroke="#cfd8e3"/>
 <text x="18" y="37" font-size="23" font-weight="700" fill="#14202e">December 27 – January 2, 2027</text>
 <rect x="866" y="22" width="15" height="15" rx="4" fill="#0b57a4"/><text x="888" y="35" font-size="15" fill="#14202e">EMHA</text>
 <rect x="971" y="22" width="15" height="15" rx="4" fill="#c4122f"/><text x="993" y="35" font-size="15" fill="#14202e">RDGHA</text>
 <rect x="1076" y="22" width="15" height="15" rx="4" fill="#22272e"/><text x="1098" y="35" font-size="15" fill="#14202e">Ice Dogs</text>
-<rect x="62" y="56" width="160" height="860" fill="#f1f6fb"/>
+<rect x="62" y="56" width="160" height="1168" fill="#f1f6fb"/>
 <text x="142.0" y="85" text-anchor="middle" font-size="16" font-weight="600" fill="#14202e">Sun Dec 27</text>
-<line x1="62" y1="56" x2="62" y2="916" stroke="#dbe3ec"/>
+<line x1="62" y1="56" x2="62" y2="1224" stroke="#dbe3ec"/>
 <text x="302.0" y="85" text-anchor="middle" font-size="16" font-weight="600" fill="#14202e">Mon Dec 28</text>
-<line x1="222" y1="56" x2="222" y2="916" stroke="#dbe3ec"/>
+<line x1="222" y1="56" x2="222" y2="1224" stroke="#dbe3ec"/>
 <text x="462.0" y="85" text-anchor="middle" font-size="16" font-weight="600" fill="#14202e">Tue Dec 29</text>
-<line x1="382" y1="56" x2="382" y2="916" stroke="#dbe3ec"/>
+<line x1="382" y1="56" x2="382" y2="1224" stroke="#dbe3ec"/>
 <text x="622.0" y="85" text-anchor="middle" font-size="16" font-weight="600" fill="#14202e">Wed Dec 30</text>
-<line x1="542" y1="56" x2="542" y2="916" stroke="#dbe3ec"/>
+<line x1="542" y1="56" x2="542" y2="1224" stroke="#dbe3ec"/>
 <text x="782.0" y="85" text-anchor="middle" font-size="16" font-weight="600" fill="#14202e">Thu Dec 31</text>
-<line x1="702" y1="56" x2="702" y2="916" stroke="#dbe3ec"/>
+<line x1="702" y1="56" x2="702" y2="1224" stroke="#dbe3ec"/>
 <text x="942.0" y="85" text-anchor="middle" font-size="16" font-weight="600" fill="#14202e">Fri Jan 1</text>
-<line x1="862" y1="56" x2="862" y2="916" stroke="#dbe3ec"/>
-<rect x="1022" y="56" width="160" height="860" fill="#f1f6fb"/>
+<line x1="862" y1="56" x2="862" y2="1224" stroke="#dbe3ec"/>
+<rect x="1022" y="56" width="160" height="1168" fill="#f1f6fb"/>
 <text x="1102.0" y="85" text-anchor="middle" font-size="16" font-weight="600" fill="#14202e">Sat Jan 2</text>
-<line x1="1022" y1="56" x2="1022" y2="916" stroke="#dbe3ec"/>
+<line x1="1022" y1="56" x2="1022" y2="1224" stroke="#dbe3ec"/>
 <line x1="62" y1="104" x2="1182" y2="104" stroke="#dbe3ec"/>
 <text x="54" y="118" text-anchor="end" font-size="12.5" fill="#526173">7 AM</text>
-<line x1="62" y1="162" x2="1182" y2="162" stroke="#dbe3ec"/>
-<text x="54" y="176" text-anchor="end" font-size="12.5" fill="#526173">8 AM</text>
-<line x1="62" y1="220" x2="1182" y2="220" stroke="#dbe3ec"/>
-<text x="54" y="234" text-anchor="end" font-size="12.5" fill="#526173">9 AM</text>
-<line x1="62" y1="278" x2="1182" y2="278" stroke="#dbe3ec"/>
-<text x="54" y="292" text-anchor="end" font-size="12.5" fill="#526173">10 AM</text>
-<line x1="62" y1="336" x2="1182" y2="336" stroke="#dbe3ec"/>
-<text x="54" y="350" text-anchor="end" font-size="12.5" fill="#526173">11 AM</text>
-<line x1="62" y1="394" x2="1182" y2="394" stroke="#dbe3ec"/>
-<text x="54" y="408" text-anchor="end" font-size="12.5" fill="#526173">12 PM</text>
-<line x1="62" y1="452" x2="1182" y2="452" stroke="#dbe3ec"/>
-<text x="54" y="466" text-anchor="end" font-size="12.5" fill="#526173">1 PM</text>
-<line x1="62" y1="510" x2="1182" y2="510" stroke="#dbe3ec"/>
-<text x="54" y="524" text-anchor="end" font-size="12.5" fill="#526173">2 PM</text>
-<line x1="62" y1="568" x2="1182" y2="568" stroke="#dbe3ec"/>
-<text x="54" y="582" text-anchor="end" font-size="12.5" fill="#526173">3 PM</text>
-<line x1="62" y1="626" x2="1182" y2="626" stroke="#dbe3ec"/>
-<text x="54" y="640" text-anchor="end" font-size="12.5" fill="#526173">4 PM</text>
-<line x1="62" y1="684" x2="1182" y2="684" stroke="#dbe3ec"/>
-<text x="54" y="698" text-anchor="end" font-size="12.5" fill="#526173">5 PM</text>
-<line x1="62" y1="742" x2="1182" y2="742" stroke="#dbe3ec"/>
-<text x="54" y="756" text-anchor="end" font-size="12.5" fill="#526173">6 PM</text>
-<line x1="62" y1="800" x2="1182" y2="800" stroke="#dbe3ec"/>
-<text x="54" y="814" text-anchor="end" font-size="12.5" fill="#526173">7 PM</text>
-<line x1="62" y1="858" x2="1182" y2="858" stroke="#dbe3ec"/>
-<text x="54" y="872" text-anchor="end" font-size="12.5" fill="#526173">8 PM</text>
-<line x1="62" y1="916" x2="1182" y2="916" stroke="#dbe3ec"/>
+<line x1="62" y1="184" x2="1182" y2="184" stroke="#dbe3ec"/>
+<text x="54" y="198" text-anchor="end" font-size="12.5" fill="#526173">8 AM</text>
+<line x1="62" y1="264" x2="1182" y2="264" stroke="#dbe3ec"/>
+<text x="54" y="278" text-anchor="end" font-size="12.5" fill="#526173">9 AM</text>
+<line x1="62" y1="344" x2="1182" y2="344" stroke="#dbe3ec"/>
+<text x="54" y="358" text-anchor="end" font-size="12.5" fill="#526173">10 AM</text>
+<line x1="62" y1="424" x2="1182" y2="424" stroke="#dbe3ec"/>
+<text x="54" y="438" text-anchor="end" font-size="12.5" fill="#526173">11 AM</text>
+<line x1="62" y1="504" x2="1182" y2="504" stroke="#dbe3ec"/>
+<text x="54" y="518" text-anchor="end" font-size="12.5" fill="#526173">12 PM</text>
+<line x1="62" y1="584" x2="1182" y2="584" stroke="#dbe3ec"/>
+<text x="54" y="598" text-anchor="end" font-size="12.5" fill="#526173">1 PM</text>
+<line x1="62" y1="664" x2="1182" y2="664" stroke="#dbe3ec"/>
+<text x="54" y="678" text-anchor="end" font-size="12.5" fill="#526173">2 PM</text>
+<line x1="62" y1="744" x2="1182" y2="744" stroke="#dbe3ec"/>
+<text x="54" y="758" text-anchor="end" font-size="12.5" fill="#526173">3 PM</text>
+<line x1="62" y1="824" x2="1182" y2="824" stroke="#dbe3ec"/>
+<text x="54" y="838" text-anchor="end" font-size="12.5" fill="#526173">4 PM</text>
+<line x1="62" y1="904" x2="1182" y2="904" stroke="#dbe3ec"/>
+<text x="54" y="918" text-anchor="end" font-size="12.5" fill="#526173">5 PM</text>
+<line x1="62" y1="984" x2="1182" y2="984" stroke="#dbe3ec"/>
+<text x="54" y="998" text-anchor="end" font-size="12.5" fill="#526173">6 PM</text>
+<line x1="62" y1="1064" x2="1182" y2="1064" stroke="#dbe3ec"/>
+<text x="54" y="1078" text-anchor="end" font-size="12.5" fill="#526173">7 PM</text>
+<line x1="62" y1="1144" x2="1182" y2="1144" stroke="#dbe3ec"/>
+<text x="54" y="1158" text-anchor="end" font-size="12.5" fill="#526173">8 PM</text>
+<line x1="62" y1="1224" x2="1182" y2="1224" stroke="#dbe3ec"/>
 <text x="142.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Past</text>
 <text x="302.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>
 <text x="462.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>
 <text x="622.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>
 <text x="782.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>
 <text x="942.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>
-<rect x="1025.0" y="511.5" width="152.0" height="84.0" rx="6" fill="#c4122f"/>
-<text x="1031.0" y="527.5" font-size="12.5" font-weight="600" fill="#fff">U18 B</text>
-<text x="1031.0" y="542.5" font-size="12.5" fill="#fff">2 PM – 3:30 PM</text>
+<rect x="1025.0" y="665.5" width="152.0" height="117.0" rx="6" fill="#c4122f"/>
+<text x="1031.0" y="681.5" font-size="12.5" font-weight="600" fill="#fff">U18 B</text>
+<text x="1031.0" y="696.5" font-size="12.5" fill="#fff">2 PM – 3:30 PM</text>
 </svg>

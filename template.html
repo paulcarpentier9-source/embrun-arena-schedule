@@ -3,7 +3,7 @@
 <title>Embrun Arena schedule</title>
 <meta name="claude:search" content="Week calendar of hockey practices and games at Embrun Arena (Palais des Sports) for EMHA, RDGHA and the Ice Dogs, colour-coded by group. Arrows move between weeks; phones show one day at a time. An arena ice time calendar.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10161d);--ink:light-dark(#14202e,#edf2f7);--mute:light-dark(#526173,#a9b6c4);--line:light-dark(#dbe3ec,#2a3744);--ice:light-dark(#e3f0fa,#18293a);--end:light-dark(#f3f8fc,#141d27);--e:#0b57a4;--r:#c4122f;--d:light-dark(#22272e,#56626f);--h:54px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10161d);--ink:light-dark(#14202e,#edf2f7);--mute:light-dark(#526173,#a9b6c4);--line:light-dark(#dbe3ec,#2a3744);--ice:light-dark(#e3f0fa,#18293a);--end:light-dark(#f3f8fc,#141d27);--e:#0b57a4;--r:#c4122f;--d:light-dark(#22272e,#56626f);--h:80px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
@@ -28,7 +28,7 @@ button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:3px soli
 .day.end{background-color:var(--end)}
 .day p{position:absolute;top:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
 .ev{position:absolute;overflow:hidden;background:var(--c);color:#fff;border-radius:7px;padding:4px 7px;font-size:13px;line-height:1.22;border:1px solid var(--bg)}
-.ev b{display:block}.Game{outline:3px solid #ffc21a;outline-offset:-3px}.Cancelled{background:#66727f;text-decoration:line-through}
+.ev b{display:block}.two,.ev.Game{font-size:12px;padding:3px 5px}.ev.Game:not(.two){padding-inline:7px}.Game{outline:3px solid #ffc21a;outline-offset:-3px}.Cancelled{background:#66727f;text-decoration:line-through}
 footer{color:var(--mute);font-size:14px;margin-top:14px}
 @media(max-width:760px){
  main{padding-inline:12px}
@@ -69,8 +69,8 @@ const draw=()=>{
   for(const e of evs){const g=groups[groups.length-1];if(g&&min(e[1])<Math.max(...g.map(end)))g.push(e);else groups.push([e])}
   out+=`<div class="day${i%6?'':' end'}${d===day?' on':''}">`+(evs.length?'':'<p>Nothing scheduled</p>');
   for(const g of groups){const lanes=[],at=g.map(e=>{let k=lanes.findIndex(z=>z<=min(e[1]));if(k<0)k=lanes.length;lanes[k]=end(e);return k}),w=100/lanes.length;
-   g.forEach((e,n)=>{const label=(e[5]==='Game'?'GAME: ':'')+e[4],time=nice(e[1])+(e[2]?' – '+nice(e[2]):'');
-    out+=`<div class="ev ${e[3].split(' ')[0]} ${e[5].split(' ')[0]}" title="${esc(e[3]+', '+label+', '+time+', '+e[5])}" style="top:calc(var(--h)*${(min(e[1])/60-H0).toFixed(3)});height:calc(var(--h)*${((end(e)-min(e[1]))/60).toFixed(3)});left:${at[n]*w}%;width:${w}%"><b>${esc(label)}</b>${lanes.length>1?nice(e[1]):time}</div>`})}
+   g.forEach((e,n)=>{const label=e[4],time=nice(e[1])+(e[2]?' – '+nice(e[2]):'');
+    out+=`<div class="ev${lanes.length>1?' two':''} ${e[3].split(' ')[0]} ${e[5].split(' ')[0]}" title="${esc(e[3]+', '+label+', '+time+', '+e[5])}" style="top:calc(var(--h)*${(min(e[1])/60-H0).toFixed(3)});height:calc(var(--h)*${((end(e)-min(e[1]))/60).toFixed(3)});left:${at[n]*w}%;width:${w}%"><b>${esc(label)}</b>${lanes.length>1?nice(e[1]):time}</div>`})}
   out+='</div>'});
  $('grid').innerHTML=out};
 const go=n=>{week=add(week,7*n);pickDay();draw()};

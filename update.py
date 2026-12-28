@@ -40,6 +40,7 @@ def team(s):
     s = re.sub(r'Embrun[ -](?=U\d)', '', s)
     s = re.sub(r'U9Tier', 'U9 Tier ', s)
     s = re.sub(r'\b(U\d+)-?([AB]\d?)\b', r'\1 \2', s)
+    s = re.sub(r'(?<=[A-Za-z])-(?=U\d)', ' ', s)
     return re.sub(r' Practice$', '', s).replace('Icedogs', 'Ice Dogs').strip()
 
 
@@ -51,13 +52,14 @@ def kind(title, note=''):
     return 'Game' if re.search(r'game| vs | @ ', title, re.I) else 'Event'
 
 
-def teamlinkt(group, url, season, location):
+def teamlinkt(group, url, season):
+    # The arena is listed under more than one name, so read every location and match on Embrun.
     rows, total = [], 1
     while len(rows) < total:
         page = json.loads(fetch(url, dict(
             length=100, start=len(rows), type='schedule', is_league_site=1, show_team_links=1,
             season_id=season, show_games_only=0, schedule_type='regular_season', status='all',
-            location_id=location, team_id='all', prev_team_id='all')))
+            location_id='', team_id='all', prev_team_id='all')))
         total = page['recordsTotal']
         if not page['data']:
             break
@@ -66,6 +68,8 @@ def teamlinkt(group, url, season, location):
         raise SystemExit(f'{group}: got {len(rows)} of {total} sessions')
     out = []
     for r in rows:
+        if 'embrun' not in text(r['5']).lower():
+            continue
         day = datetime.strptime(text(r['0']), '%a %b %d, %Y').date()
         start, _, end = text(r['1']).partition(' - ')
         home, away, title = text(r['3']), text(r['4']), text(r['2'])
@@ -80,13 +84,13 @@ def rdgha(division):
         raise SystemExit(f'RDGHA {division}: unexpected file')
     return [(r['Date'], clock(r['Start Time']), clock(r['End Time']), 'RDGHA', team(r['Event']),
              kind(r['Event'], f"{r['Details'] or ''} {r['Status'] or ''}"))
-            for r in csv.DictReader(io.StringIO(raw)) if 'Embrun Arena' in r['Location']]
+            for r in csv.DictReader(io.StringIO(raw)) if re.search(r'embrun|blais', r['Location'], re.I)]
 
 
 def load():
     with ThreadPoolExecutor(4) as pool:
-        jobs = [pool.submit(teamlinkt, 'EMHA', 'https://www.emha-ahme.com/leagues/getAllEvents/24742', 57108, 1453760),
-                pool.submit(teamlinkt, 'Ice Dogs', 'https://leagues.teamlinkt.com/leagues/getAllEvents/24720', 56185, 1453613)]
+        jobs = [pool.submit(teamlinkt, 'EMHA', 'https://www.emha-ahme.com/leagues/getAllEvents/24742', 57108),
+                pool.submit(teamlinkt, 'Ice Dogs', 'https://leagues.teamlinkt.com/leagues/getAllEvents/24720', 56185)]
         jobs += [pool.submit(rdgha, d) for d in DIVISIONS]
         parts = [j.result() for j in jobs]
     if not any(parts[2:]):
@@ -121,7 +125,7 @@ def wrap(s, chars):
 
 
 def week_svg(start, events):
-    L, T, CW, HH, H0 = 62, 104, 160, 58, 7
+    L, T, CW, HH, H0 = 62, 104, 160, 80, 7
     mins = lambda t: int(t[:2]) * 60 + int(t[3:])
     timed = [e for e in events if e[1]]
     end = lambda e: mins(e[2]) if e[2] and e[2] > e[1] else mins(e[1]) + 60
@@ -180,12 +184,12 @@ def week_svg(start, events):
                 fill = '#7a8694' if off else COLOUR[e[3]]
                 o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w-2:.1f}" height="{hgt:.1f}" rx="6" fill="{fill}"'
                          + (' stroke="#ffc21a" stroke-width="3"' if game else '') + '/>')
-                lines = wrap(('GAME: ' if game else 'OFF: ' if off else '') + e[4], int((w - 10) / 6.6))
-                if len(lines) < 3 and hgt > 40:
+                lines = wrap(('OFF: ' if off else '') + e[4], int((w - 10) / 6.6))
+                if len(lines) < 4 and hgt > 40:
                     lines.append(nice(e[1]).replace(':00', '') + ('' if len(lanes) > 1 else ' – ' + nice(e[2]).replace(':00', '') if e[2] else ''))
                 for n, s in enumerate(lines[:max(1, int((hgt - 6) / 15))]):
                     o.append(f'<text x="{x+6:.1f}" y="{y+16+n*15:.1f}" font-size="12.5" '
-                             f'{"font-weight=\"600\" " if n == 0 else ""}fill="#fff">{esc(s)}</text>')
+                             f'{"font-weight=\"600\" " if n < len(lines) - 1 else ""}fill="#fff">{esc(s)}</text>')
     return '\n'.join(o + ['</svg>', ''])
 
 
