@@ -50,7 +50,7 @@
 <line x1="62" y1="858" x2="1182" y2="858" stroke="#dbe3ec"/>
 <text x="54" y="872" text-anchor="end" font-size="12.5" fill="#526173">8 PM</text>
 <line x1="62" y1="916" x2="1182" y2="916" stroke="#dbe3ec"/>
-<text x="142.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>
+<text x="142.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Past</text>
 <text x="302.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>
 <text x="462.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>
 <text x="622.0" y="138" text-anchor="middle" font-size="13" fill="#526173">Nothing scheduled</text>

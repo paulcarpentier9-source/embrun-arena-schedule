@@ -1,6 +1,6 @@
 # Embrun Arena schedule
 
-Palais des Sports, 6 Blais Street, Embrun. Last updated December 27, 2026.
+Palais des Sports, 6 Blais Street, Embrun. Last updated December 28, 2026.
 
 ![Calendar for December 27 – January 2, 2027](img/week-1.svg)
 
